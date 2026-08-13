@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+winloop
+orjson
+httpx
+onnxruntime
+faiss-cpu
+python-multipart
