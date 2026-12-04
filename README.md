@@ -4,7 +4,7 @@
 [![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Low-latency Retrieval-Augmented Generation (RAG) inference service engineered for **memory-efficient binary vector retrieval**, **Indic/multilingual Unicode robustness**, and **bounded-latency fallback control**.
+FastAPI Retrieval-Augmented Generation (RAG) API using ONNX MiniLM embeddings, 1-bit FAISS binary vector indexing, Unicode NFC normalization, and Groq inference.
 
 ---
 
@@ -14,7 +14,7 @@ Low-latency Retrieval-Augmented Generation (RAG) inference service engineered fo
 - **Embedding Model:** Local ONNX Runtime inference (`Xenova/all-MiniLM-L6-v2` with explicit `CPUExecutionProvider`) computing attention-masked mean pooling and $L_2$ normalization.
 - **Unicode Normalization:** Applies `unicodedata.normalize('NFC', ...)` prior to tokenization to eliminate Indic/multilingual diacritic normalization mismatches.
 - **Binary Quantization (`32x` vector compression):** Converts 384-D FP32 embeddings via `(emb > 0).astype(np.uint8)` + `np.packbits` into compact binary codes indexed in **`faiss.IndexBinaryFlat(384)`**, alongside `orjson`-serialized metadata.
-- **Dataset:** Indexes passages streamed from `ai4bharat/MSMARCO-XI`.
+- **Dataset:** Indexes a 1,000-passage English subset streamed from `ai4bharat/MSMARCO-XI`.
 
 ### 2. Asynchronous Inference & Speculative Prefetch (`backend/server.py`)
 - **Warmup Lifecycle:** Uses FastAPI `lifespan` management to preload ONNX Runtime sessions, `faiss_index.bin`, and shared `httpx.AsyncClient` connection pools (`winloop` supported when available).
